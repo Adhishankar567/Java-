@@ -1,0 +1,423 @@
+TASK 1
+import java.util.Scanner;
+
+public class ElectricityBillCalculator {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter the number of units consumed: ");
+        int units = scanner.nextInt();
+
+        double billAmount = 0;
+
+        if (units <= 100) {
+            billAmount = units * 5;
+        } else if (units <= 300) {
+            billAmount = (100 * 5) + (units - 100) * 7;
+        } else {
+            billAmount = (100 * 5) + (200 * 7) + (units - 300) * 10;
+        }
+
+        if (billAmount > 2000) {
+            billAmount += billAmount * 0.10; // Add 10% surcharge
+        }
+
+        System.out.printf("The electricity bill is: ₹%.2f\n", billAmount);
+
+        scanner.close();
+    }
+}
+
+OUTPUT
+Enter the number of units consumed: 6587
+The electricity bill is: ?71247.00
+
+
+
+TASK 2
+
+import java.util.Scanner;
+
+public class StudentGradeSystem {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        
+        int totalMarks = 0;
+        int numberOfSubjects = 5;
+        
+        // Input marks for 5 subjects
+        for (int i = 1; i <= numberOfSubjects; i++) {
+            System.out.print("Enter marks for subject " + i + ": ");
+            int marks = scanner.nextInt();
+            // You can add validation here if needed (e.g., marks between 0-100)
+            totalMarks += marks;
+        }
+        
+        // Calculate average
+        double average = totalMarks / (double) numberOfSubjects;
+        
+        // Assign grade based on average
+        char grade;
+        String gradePlus = "";
+        
+        if (average >= 90) {
+            grade = 'A';
+            gradePlus = "+";
+        } else if (average >= 80) {
+            grade = 'A';
+        } else if (average >= 70) {
+            grade = 'B';
+        } else if (average >= 60) {
+            grade = 'C';
+        } else {
+            grade = 'F'; // Fail
+        }
+        
+        // Output results
+        System.out.printf("Average marks: %.2f\n", average);
+        if (grade == 'F') {
+            System.out.println("Grade: Fail");
+        } else {
+            System.out.println("Grade: " + grade + gradePlus);
+        }
+        
+        scanner.close();
+    }
+}
+
+OUTPUT
+Enter marks for subject 1: 78
+Enter marks for subject 2: 98
+Enter marks for subject 3: 99
+Enter marks for subject 4: 96
+Enter marks for subject 5: 99
+Average marks: 94.00
+Grade: A+
+
+
+
+
+TASK 3
+
+import java.util.Scanner;
+
+public class EmployeeBonusCalculation {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        
+        // Input employee salary
+        System.out.print("Enter employee salary: ₹");
+        double salary = scanner.nextDouble();
+        
+        // Input years of experience
+        System.out.print("Enter years of experience: ");
+        int experience = scanner.nextInt();
+        
+        double bonusPercentage;
+        
+        if (experience > 5) {
+            bonusPercentage = 15.0;
+        } else if (experience >= 3) {
+            bonusPercentage = 10.0;
+        } else {
+            bonusPercentage = 5.0;
+        }
+        
+        double bonusAmount = (bonusPercentage / 100) * salary;
+        
+        System.out.printf("Bonus amount: ₹%.2f\n", bonusAmount);
+        
+        scanner.close();
+    }
+}
+
+
+OUTPUT
+
+Enter employee salary: ?9700
+Enter years of experience: 86767
+Bonus amount: ?1455.00
+
+
+
+
+TASK 4
+
+
+import java.util.Scanner;
+public class ATMWithdrawalSimulation {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter current balance: ₹");
+        double balance = scanner.nextDouble();
+        System.out.print("Enter withdrawal amount: ₹");
+        double withdrawalAmount = scanner.nextDouble();
+        if (withdrawalAmount <= balance) {
+            balance -= withdrawalAmount;
+            System.out.printf("Withdrawal successful. Remaining balance: ₹%.2f\n", balance);
+        } else {
+            System.out.println("Insufficient Balance");
+        }
+        scanner.close();
+    }
+}
+
+
+OUTPUT
+Enter current balance: ?69887780
+Enter withdrawal amount: ?567678
+Withdrawal successful. Remaining balance: ?69320102.00
+
+
+
+
+TASK 5
+
+
+import java.util.Scanner;
+public class ShoppingDiscountSystem {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter total shopping amount: ₹");
+        double totalAmount = scanner.nextDouble();
+        double discountPercentage = 0;
+        if (totalAmount > 5000) {
+            discountPercentage = 20;
+        } else if (totalAmount > 2000) {
+            discountPercentage = 10;
+        }
+        double discountAmount = (discountPercentage / 100) * totalAmount;
+        double finalAmount = totalAmount - discountAmount;
+        System.out.printf("Discount applied: %.2f%%\n", discountPercentage);
+        System.out.printf("Final amount to pay: ₹%.2f\n", finalAmount);
+        scanner.close();
+    }
+}
+
+
+OUTPUT
+Enter total shopping amount: ?5678
+Discount applied: 20.00%
+Final amount to pay: ?4542.40
+
+
+TASK 6
+
+
+
+
+
+import java.util.Scanner;
+public class TrafficLightSimulation {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter traffic light color (red, yellow, green): ");
+        String color = scanner.nextLine().toLowerCase();
+        switch (color) {
+            case "red":
+                System.out.println("Red light means STOP.");
+                break;
+            case "yellow":
+                System.out.println("Yellow light means GET READY.");
+                break;
+            case "green":
+                System.out.println("Green light means GO.");
+                break;
+            default:
+                System.out.println("Invalid color entered.");
+        }
+        scanner.close();
+    }
+}
+
+
+OUTPUT
+
+Enter traffic light color (red, yellow, green): green
+Green light means GO.
+
+
+
+
+TASK 7
+
+import java.util.Scanner;
+
+public class SimpleCalculator {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        // Input numbers
+        System.out.print("Enter first number: ");
+        double num1 = scanner.nextDouble();
+
+        System.out.print("Enter second number: ");
+        double num2 = scanner.nextDouble();
+
+        // Input operator
+        System.out.print("Choose operation (+, -, *, /): ");
+        char operator = scanner.next().charAt(0);
+
+        double result;
+
+        // Switch statement to perform calculation
+        switch (operator) {
+            case '+':
+                result = num1 + num2;
+                System.out.println("Result: " + result);
+                break;
+            case '-':
+                result = num1 - num2;
+                System.out.println("Result: " + result);
+                break;
+            case '*':
+                result = num1 * num2;
+                System.out.println("Result: " + result);
+                break;
+            case '/':
+                if (num2 != 0) {
+                    result = num1 / num2;
+                    System.out.println("Result: " + result);
+                } else {
+                    System.out.println("Error: Division by zero!");
+                }
+                break;
+            default:
+                System.out.println("Invalid operator.");
+        }
+
+        scanner.close();
+    }
+}
+
+
+OUTPUT
+
+Enter first number: 76
+Enter second number: 890
+Choose operation (+, -, *, /): *
+Result: 67640.0
+
+
+
+
+
+TASK 8
+
+
+import java.util.Scanner;
+public class RectangleCalculator {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter the length of the rectangle: ");
+        double length = scanner.nextDouble();
+        System.out.print("Enter the width of the rectangle: ");
+        double width = scanner.nextDouble();
+        double area = length * width;
+        double perimeter = 2 * (length + width);
+        System.out.println("Area of the rectangle: " + area);
+        System.out.println("Perimeter of the rectangle: " + perimeter);
+        scanner.close();
+    }
+}
+
+
+OUTPUT
+
+Enter the length of the rectangle: 58
+Enter the width of the rectangle: 78
+Area of the rectangle: 4524.0
+Perimeter of the rectangle: 272.0
+
+
+TASK 9
+
+
+import java.util.Scanner;
+public class EvenOddChecker {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter a number: ");
+        int number = scanner.nextInt();
+        if (number % 2 == 0) {
+            System.out.println(number + " is EVEN.");
+        } else {
+            System.out.println(number + " is ODD.");
+        }
+        scanner.close();
+    }
+}
+
+
+OUTPUT
+
+Enter a number: 78
+78 is EVEN.
+
+
+TASK 10
+
+
+import java.util.Scanner;
+public class LeapYearChecker {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter a year: ");
+        int year = scanner.nextInt();
+        if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)) {
+            System.out.println(year + " is a LEAP YEAR.");
+        } else {
+            System.out.println(year + " is NOT a leap year.");
+        }
+        scanner.close();
+    }
+}
+
+
+
+OUTPUT
+
+Enter a year: 2007
+2007 is NOT a leap year.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
