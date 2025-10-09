@@ -1,0 +1,273 @@
+program 1
+
+
+public class EvenNumbers {
+    public static void main(String[] args) {
+        for (int i = 5; i <= 55; i++) {
+            if (i % 2 == 0) {
+                System.out.println(i);
+            }
+        }
+    }
+}
+
+
+OUTPUT
+
+6
+8
+10
+12
+14
+16
+18
+20
+22
+24
+26
+28
+30
+32
+34
+36
+38
+40
+42
+44
+46
+48
+50
+52
+54
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+program 2
+
+
+
+
+import java.util.Scanner;
+public class MultiplicationTable {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter a number: ");
+        int num = scanner.nextInt();
+        System.out.println("Multiplication table for " + num + ":");
+        for (int i = 1; i <= 20; i++) {
+            System.out.println(num + " x " + i + " = " + (num * i));
+        }
+        scanner.close();
+    }
+}
+
+
+OUTPUT
+
+Enter a number: 56
+Multiplication table for 56:
+56 x 1 = 56
+56 x 2 = 112
+56 x 3 = 168
+56 x 4 = 224
+56 x 5 = 280
+56 x 6 = 336
+56 x 7 = 392
+56 x 8 = 448
+56 x 9 = 504
+56 x 10 = 560
+56 x 11 = 616
+56 x 12 = 672
+56 x 13 = 728
+56 x 14 = 784
+56 x 15 = 840
+56 x 16 = 896
+56 x 17 = 952
+56 x 18 = 1008
+56 x 19 = 1064
+56 x 20 = 1120
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+program 3
+
+
+import java.util.Scanner;
+public class PasswordRetry {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String correctPassword = "secret123";  
+        int maxAttempts = 3; 
+        int attempts = 0;
+        boolean accessGranted = false;
+        while (attempts < maxAttempts) {
+            System.out.print("Enter password: ");
+            String enteredPassword = scanner.nextLine();
+            if (enteredPassword.equals(correctPassword)) {
+                System.out.println("Access granted!");
+                accessGranted = true;
+                break;
+            } else {
+                attempts++;
+                System.out.println("Incorrect password. Try again.");
+            }
+        }
+        if (!accessGranted) {
+            System.out.println("Access denied. Too many failed attempts.");
+        }
+        scanner.close();
+    }
+}
+
+
+
+OUTPUT
+
+
+
+
+Enter password: UGDR
+Incorrect password. Try again.
+Enter password: IOJQ65
+Incorrect password. Try again.
+Enter password: secret123
+Access granted!
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+program 4
+
+
+import java.util.Scanner;
+public class FactorialCalculator {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter a number: ");
+        int number = scanner.nextInt();
+        long factorial = 1;
+        for (int i = 1; i <= number; i++) {
+            factorial *= i;
+        }
+        System.out.println("Factorial of " + number + " is: " + factorial);
+        scanner.close();
+    }
+}
+
+
+OUTPUT
+
+Enter a number: 56
+Factorial of 56 is: 6908521828386340864
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+program 5
+
+
+public class PrimeNumbers {
+    public static void main(String[] args) {
+        for (int num = 2; num <= 10; num++) {
+            if (isPrime(num)) {
+                System.out.println(num);
+            }
+        }
+    }
+    public static boolean isPrime(int number) {
+        if (number <= 1) {
+            return false;
+        }
+        for (int i = 2; i <= Math.sqrt(number); i++) {
+            if (number % i == 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+}
+
+
+
+
+OUTPUT 
+
+
+
+2
+3
+5
+7
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
